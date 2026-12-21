@@ -3,46 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shh! A Secret</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
-body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);min-height:100vh;color:#1a1a2e}
-.app{display:flex;min-height:100vh}
-.menu{width:250px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border-right:1px solid rgba(255,255,255,.12);color:#fff;padding:24px 16px;flex-shrink:0}
-.menu h2{font-size:28px;letter-spacing:-.5px}.menu h2 span{color:#ff7ab8}
-.menu p{font-size:12px;opacity:.65;margin:6px 0 24px;letter-spacing:.5px}
-.tab{width:100%;text-align:left;background:rgba(255,255,255,.06);color:#fff;border:1px solid transparent;border-radius:16px;padding:15px 14px;font-size:15px;font-weight:700;margin-bottom:10px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:.2s}
-.tab:hover{background:rgba(255,255,255,.12)}
-.tab.active{background:linear-gradient(135deg,#ff5e8a,#ff9a3d);box-shadow:0 8px 20px rgba(255,94,138,.4)}
-.menu-foot{margin-top:28px;background:rgba(255,255,255,.08);border-radius:16px;padding:14px;font-size:12px;line-height:1.7;opacity:.9}
-.main{flex:1;padding:20px;max-width:860px;margin:auto;width:100%}
-.card{background:#fff;border-radius:24px;padding:20px;margin-bottom:16px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-label{font-size:11px;font-weight:800;letter-spacing:1.2px;color:#9a9ab0;text-transform:uppercase}
-.row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
-input{flex:1;padding:14px 16px;border:2px solid #eee;border-radius:14px;font-size:16px;min-width:130px;outline:none;transition:.2s}
-input:focus{border-color:#7c5cff}
-.code{font-family:monospace;font-size:20px;letter-spacing:4px;text-align:center;color:#6a4cff;font-weight:800;text-transform:uppercase}
-button{border:0;padding:13px 18px;border-radius:14px;font-weight:800;color:#fff;cursor:pointer;transition:.2s}
-button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
-.green{background:linear-gradient(135deg,#00c853,#00bfa5)}.blue{background:linear-gradient(135deg,#2979ff,#651fff)}
-.pink{background:linear-gradient(135deg,#ff5e8a,#ff9a3d)}.gray{background:#eef0f7;color:#333}.red{background:#ff1744}
-.hint{font-size:13px;color:#777;margin-top:8px}.hidden{display:none!important}
-.msgs{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px}
-.msg{max-width:82%;padding:11px 14px;border-radius:18px;background:#f1f1f6;align-self:flex-start;word-break:break-word;font-size:15px;line-height:1.45}
-.me{align-self:flex-end;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
-.name{font-size:11px;font-weight:800;opacity:.7;display:block;margin-bottom:3px}
-.msg img{max-width:220px;border-radius:14px;display:block}.msg audio{width:230px}.msg a{color:#651fff;font-weight:800}
-.footer{display:flex;gap:8px;margin-top:12px;align-items:center}
-.icon{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1f1f6;font-size:21px;cursor:pointer;flex-shrink:0;border:0;min-width:50px;color:#222;padding:0}
-.icon:hover{background:#e8e8f5}
-.rec{background:#ff1744!important;color:#fff}
-.badge{background:#eef0f7;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block}.online{background:#d3f8e2;color:#007a3d}
-#burger{display:none;background:rgba(255,255,255,.15);margin-bottom:12px;color:#fff}
-.room-card{background:#f8f7ff;border:2px solid #eee;border-radius:18px;padding:16px;text-align:left;cursor:pointer;color:#222;transition:.2s}
-.room-card:hover{border-color:#a78bfa;transform:translateY(-2px)}
-.room-card.active-room{border-color:#ff5e8a;background:#fff0f5;box-shadow:0 8px 18px rgba(255,94,138,.2)}
-.lib-card{border:2px solid #eee;border-radius:18px;padding:12px;background:#fff}
-@media(max-width:700px){.menu{position:fixed;left:-260px;top:0;bottom:0;z-index:10;transition:.25s;background:#1a1033}.menu.open{left:0}#burger{display:block}.main{padding:12px}}
-</style></head><body>
+<link rel="stylesheet" href="style.css"></head><body>
 <div class="app">
 <aside class="menu" id="menu"><h2>Shh<span>!</span></h2><p>A SECRET &bull; NO SIGNUP &bull; NO VIDEO</p>
 <button class="tab active" id="tab-public" onclick="showTab('public')">🌐 &nbsp;Public Rooms</button>
@@ -57,10 +18,10 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
 <section id="view-public">
 <div class="card"><h3 style="font-size:20px">🌐 Public Rooms</h3>
 <label>Your Name</label>
-<div class="row"><input id="pubName" placeholder="e.g. Mezu"></div>
+<div class="row"><input id="pubName" placeholder="e.g. Alex"></div>
 <p class="hint"><span class="badge" id="pubBadge">Not joined</span> <span id="currentRoom" style="font-weight:800;color:#7c3aed"></span></p>
 <label style="display:block;margin-top:14px">Create a Public Room</label>
-<div class="row"><input id="newRoomName" placeholder="e.g. Mezu's Room"><button class="pink" onclick="createPublicRoom()">Create Room</button></div>
+<div class="row"><input id="newRoomName" placeholder="e.g. Alex's Room"><button class="pink" onclick="createPublicRoom()">Create Room</button></div>
 <label style="display:block;margin-top:14px">Or Join by Code</label>
 <div class="row"><input id="joinRoomCode" class="code" placeholder="ROOM CODE"><button class="blue" onclick="joinByCode()">Join</button></div>
 <label style="display:block;margin-top:14px">Active Public Rooms - Tap to Join</label>
@@ -77,7 +38,7 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
 <section id="view-private" class="hidden">
 <div class="card"><h3 style="font-size:20px">🔒 Private Chat</h3>
 <label>1. Your Name</label>
-<div class="row"><input id="myName" placeholder="e.g. Mezu"></div>
+<div class="row"><input id="myName" placeholder="e.g. Alex"></div>
 <label style="display:block;margin-top:14px">2. Your Secret Code</label>
 <div class="row"><input id="my" class="code" readonly placeholder="------"><button class="green" onclick="initPrivate()">Generate</button><button class="gray" onclick="copyCode()">Copy</button></div>
 <p class="hint" id="status">Type name, tap Generate, share code.</p>
@@ -95,15 +56,15 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
 <div class="card" style="text-align:center;padding:28px 18px"><div style="font-size:64px">📞</div><h3 style="font-size:22px;margin-top:6px">Audio Call</h3>
 <p class="hint">Same Room Code for both people. No video.</p>
 <label style="display:block;margin-top:16px;text-align:left">Your Name</label>
-<div class="row"><input id="callName" placeholder="e.g. Mezu"></div>
+<div class="row"><input id="callName" placeholder="e.g. Alex"></div>
 <label style="display:block;margin-top:12px;text-align:left">Room Code - Both type SAME code</label>
-<div class="row"><input id="audioRoom" class="code" maxlength="6" placeholder="e.g. MEZU1"></div>
+<div class="row"><input id="audioRoom" class="code" maxlength="6" placeholder="e.g. ABC123"></div>
 <div class="row" style="justify-content:center;margin-top:18px">
 <button class="pink" onclick="joinAudio()">📞 Join Audio Call</button>
 <button class="red" onclick="endAudio()">End Call</button>
 </div>
 <p class="hint" id="callStatus">Not in call</p>
-<p class="hint">Tip: Agree a code first on chat, like MEZU1</p>
+<p class="hint">Tip: Agree a code first on chat, like ABC123</p>
 </div>
 </section>
 
@@ -121,306 +82,5 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(0,0,0,.15)}
 <div class="card"><div id="libGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px"><p class="hint">No files yet. Send a picture or PDF in Public or Private chat.</p></div></div>
 </section>
 </main></div>
-
-<script>
-let peer, conn, call, stream, myCode = '';
-let pubPeer, pubConn, pubClients = [], isHost = false;
-let recorder, chunks = [], recording = false;
-let peerAudio, callAudio, audioRoomCode = '';
-const $ = id => document.getElementById(id);
-const menuEl = $('menu');
-function showMenu(){ menuEl.classList.toggle('open'); }
-function showTab(t){
-  ['public','private','audio','library'].forEach(x => {
-    $('view-'+x).classList.toggle('hidden', x !== t);
-    $('tab-'+x).classList.toggle('active', x === t);
-  });
-  menuEl.classList.remove('open');
-  if(t === 'library') renderLibrary(libFilter);
-}
-function esc(s){ let d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
-function myName(room){ return ($(room === 'private' ? 'myName' : 'pubName').value.trim() || 'Anonymous'); }
-function add(box, who, name, html){
-  let b = $(box);
-  b.innerHTML += '<div class="msg ' + who + '"><span class="name">' + esc(name) + '</span>' + html + '</div>';
-  b.scrollTop = b.scrollHeight;
-}
-function makeCode(){
-  let c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
-  for(let i = 0; i < 6; i++) s += c[Math.floor(Math.random() * c.length)];
-  return s;
-}
-function initPrivate(){
-  myCode = makeCode();
-  $('my').value = myCode;
-  $('status').textContent = 'Creating for ' + myName('private') + '...';
-  if(peer) peer.destroy();
-  peer = new Peer('shh-secret-' + myCode);
-  peer.on('open', () => { $('status').textContent = 'Ready, share code ' + myCode; });
-  peer.on('error', e => { $('status').textContent = 'Tap Generate again: ' + e.type; });
-  peer.on('connection', c => { conn = c; setupPrivate(); });
-}
-function copyCode(){
-  if(myCode){ navigator.clipboard.writeText(myCode); alert('Copied ' + myCode); }
-}
-function connectPrivate(){
-  let r = $('remote').value.trim().toUpperCase();
-  if(!peer) return alert('First type name and tap Generate');
-  if(r.length !== 6) return alert('Enter 6-letter code');
-  conn = peer.connect('shh-secret-' + r);
-  setupPrivate();
-}
-function setupPrivate(){
-  conn.on('open', () => {
-    $('badge').textContent = 'Connected as ' + myName('private');
-    $('badge').className = 'badge online';
-    conn.send({type:'text', name:myName('private'), text:'joined the private chat'});
-  });
-  conn.on('data', d => receive('privMsgs', d));
-}
-let currentPubRoom = '', currentPubCode = '';
-let lobbyPeer, lobbyConn, activeRooms = {}, lobbyClients = [];
-function renderActiveRooms(){
-  let keys = Object.keys(activeRooms);
-  if(!keys.length){ $('roomList').innerHTML = '<p class="hint">No active rooms yet. Create one above!</p>'; return; }
-  $('roomList').innerHTML = keys.map(code => {
-    let r = activeRooms[code];
-    return '<button class="room-card ' + (currentPubCode === code ? 'active-room' : '') + '" onclick="joinPublicRoom(\'' + code + '\',\'' + esc(r.name).replace(/'/g,'') + '\')">' +
-      '<div style="font-size:26px">🌐</div>' +
-      '<div style="font-weight:800;margin-top:6px;font-size:15px">' + esc(r.name) + '</div>' +
-      '<div style="font-size:12px;color:#777">Code: ' + code + ' • Host: ' + esc(r.host) + '</div>' +
-      (currentPubCode === code ? '<div style="font-size:11px;color:#00a651;font-weight:800;margin-top:6px">● YOU ARE HERE</div>' : '<div style="font-size:11px;color:#999;margin-top:6px">Tap to join →</div>') +
-      '</button>';
-  }).join('');
-}
-function connectLobby(){
-  if(lobbyPeer) return;
-  lobbyPeer = new Peer('shh-lobby-v1');
-  lobbyPeer.on('open', () => { renderActiveRooms(); });
-  lobbyPeer.on('connection', c => {
-    lobbyClients.push(c);
-    c.on('data', d => {
-      if(d.type === 'create-room'){
-        activeRooms[d.code] = {name:d.name, host:d.host};
-        renderActiveRooms();
-        lobbyClients.forEach(x => { if(x.open) x.send({type:'room-list', rooms:activeRooms}); });
-      }
-      if(d.type === 'get-rooms') c.send({type:'room-list', rooms:activeRooms});
-    });
-  });
-  lobbyPeer.on('error', err => {
-    if(err.type === 'unavailable-id'){
-      let p = new Peer();
-      p.on('open', () => {
-        lobbyConn = p.connect('shh-lobby-v1');
-        lobbyConn.on('open', () => lobbyConn.send({type:'get-rooms'}));
-        lobbyConn.on('data', d => { if(d.type === 'room-list'){ activeRooms = d.rooms; renderActiveRooms(); } });
-      });
-      lobbyPeer = p;
-    }
-  });
-}
-connectLobby();
-function createPublicRoom(){
-  let name = $('newRoomName').value.trim();
-  if(!name) return alert('Type a room name, e.g. Mezu Room');
-  let code = makeCode();
-  activeRooms[code] = {name:name, host:myName('public')};
-  renderActiveRooms();
-  if(lobbyConn && lobbyConn.open) lobbyConn.send({type:'create-room', code:code, name:name, host:myName('public')});
-  lobbyClients.forEach(x => { if(x.open) x.send({type:'room-list', rooms:activeRooms}); });
-  joinPublicRoom(code, name);
-  alert('Room created! Code: ' + code + ' - Share this code, or others will see it in Active Rooms list.');
-}
-function joinByCode(){
-  let code = $('joinRoomCode').value.trim().toUpperCase();
-  if(!code) return alert('Enter Room Code');
-  let r = activeRooms[code];
-  joinPublicRoom(code, r ? r.name : 'Room ' + code);
-}
-function joinPublicRoom(code, name){
-  currentPubCode = code; currentPubRoom = name;
-  $('currentRoom').textContent = 'In: ' + name + ' (' + code + ')';
-  $('pubMsgs').innerHTML = '';
-  add('pubMsgs', '', 'System', 'Joining ' + name + '...');
-  $('pubBadge').textContent = 'Joining...';
-  if(pubPeer) pubPeer.destroy();
-  pubClients = []; isHost = false;
-  pubPeer = new Peer('shh-room-' + code);
-  pubPeer.on('open', () => {
-    isHost = true;
-    $('pubBadge').textContent = 'Host: ' + myName('public');
-    $('pubBadge').className = 'badge online';
-    add('pubMsgs', 'me', myName('public'), 'You are host of ' + name);
-  });
-  pubPeer.on('connection', c => {
-    pubClients.push(c);
-    c.on('data', d => { receive('pubMsgs', d); pubClients.forEach(x => { if(x !== c && x.open) x.send(d); }); });
-  });
-  pubPeer.on('error', err => {
-    if(err.type === 'unavailable-id'){
-      let p = new Peer();
-      p.on('open', () => {
-        pubConn = p.connect('shh-room-' + code);
-        pubConn.on('open', () => {
-          $('pubBadge').textContent = 'In Room as ' + myName('public');
-          $('pubBadge').className = 'badge online';
-          pubConn.send({type:'text', name:myName('public'), text:'joined ' + name});
-        });
-        pubConn.on('data', d => receive('pubMsgs', d));
-      });
-      pubPeer = p; isHost = false;
-    }
-  });
-  renderActiveRooms();
-}
-function sendData(room, data){
-  data.name = myName(room);
-  if(room === 'private'){
-    if(!conn || !conn.open){ alert('Private: not connected'); return false; }
-    conn.send(data);
-  } else {
-    if(isHost) pubClients.forEach(c => { if(c.open) c.send(data); });
-    else if(pubConn && pubConn.open) pubConn.send(data);
-    else { alert('Join a Public Room first - create or tap a room above'); return false; }
-  }
-  return true;
-}
-function receive(box, d){
-  let url = d.data ? URL.createObjectURL(new Blob([d.data], {type: d.fileType || 'audio/webm'})) : '';
-  if(d.type === 'text') add(box, '', d.name, esc(d.text));
-  if(d.type === 'image'){ add(box, '', d.name, '<img src="' + url + '">'); saveToLibrary(d.name2 || 'shared-image.png', d.fileType || 'image/png', new Blob([d.data], {type: d.fileType}), d.name); }
-  if(d.type === 'voice') add(box, '', d.name, '🎤 Voice note<br><audio controls preload="auto" src="' + url + '"></audio>');
-  if(d.type === 'file'){ add(box, '', d.name, '📄 <a href="' + url + '" download="' + d.name2 + '">Download ' + esc(d.name2) + '</a>'); saveToLibrary(d.name2 || 'shared-file', d.fileType || 'application/pdf', new Blob([d.data], {type: d.fileType}), d.name); }
-}
-function sendText(room){
-  let inp = $(room === 'private' ? 'privText' : 'pubText');
-  let v = inp.value.trim();
-  if(!v) return;
-  if(sendData(room, {type:'text', text:v})){
-    add(room === 'private' ? 'privMsgs' : 'pubMsgs', 'me', myName(room), esc(v));
-    inp.value = '';
-  }
-}
-async function sendFile(e, room){
-  let f = e.target.files[0];
-  if(!f) return;
-  if(f.size > 10485760) return alert('Under 10MB');
-  let buf = await f.arrayBuffer();
-  let img = f.type.startsWith('image/');
-  if(sendData(room, {type: img ? 'image' : 'file', name2:f.name, fileType:f.type, data:buf})){
-    add(room === 'private' ? 'privMsgs' : 'pubMsgs', 'me', myName(room), img ? '<img src="' + URL.createObjectURL(f) + '">' : '📄 ' + esc(f.name));
-    saveToLibrary(f.name, f.type, new Blob([buf], {type:f.type}), myName(room));
-  }
-}
-async function toggleVoice(room, btn){
-  if(!recording){
-    try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
-    catch(e){ alert('Allow Mic first - click lock icon in address bar'); return; }
-    let mime = 'audio/webm';
-    if(!MediaRecorder.isTypeSupported(mime)) mime = '';
-    recorder = new MediaRecorder(stream, mime ? {mimeType: mime} : undefined);
-    chunks = [];
-    recorder.ondataavailable = e => { if(e.data.size > 0) chunks.push(e.data); };
-    recorder.onstop = async () => {
-      let blob = new Blob(chunks, {type: 'audio/webm'});
-      let buf = await blob.arrayBuffer();
-      if(sendData(room, {type:'voice', fileType: 'audio/webm', data: buf})){
-        add(room === 'private' ? 'privMsgs' : 'pubMsgs', 'me', myName(room), '🎤 Voice note<br><audio controls preload="auto" src="' + URL.createObjectURL(blob) + '"></audio>');
-      }
-      if(stream) stream.getTracks().forEach(t => t.stop());
-    };
-    recorder.start();
-    recording = true;
-    btn.classList.add('rec');
-    btn.textContent = '⏹️';
-  } else {
-    recorder.stop();
-    recording = false;
-    btn.classList.remove('rec');
-    btn.textContent = '🎤';
-  }
-}
-async function joinAudio(){
-  let room = $('audioRoom').value.trim().toUpperCase();
-  if(!room) return alert('Type a Room Code, e.g. MEZU1');
-  if(room.length < 3) return alert('Room Code must be 3+ letters');
-  audioRoomCode = room;
-  $('callStatus').textContent = 'Joining room ' + room + '... Please Allow Mic';
-  try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
-  catch(e){ $('callStatus').textContent = 'Mic blocked. Click lock icon -> Allow Mic, then try again.'; return; }
-  if(peerAudio) peerAudio.destroy();
-  peerAudio = new Peer('shh-audio-host-' + room);
-  peerAudio.on('open', () => {
-    $('callStatus').textContent = 'Waiting for other person in room ' + room + '... You are host.';
-  });
-  peerAudio.on('call', inc => {
-    callAudio = inc;
-    callAudio.answer(stream);
-    callAudio.on('stream', playRemote);
-  });
-  peerAudio.on('error', err => {
-    if(err.type === 'unavailable-id'){
-      let caller = new Peer();
-      caller.on('open', () => {
-        $('callStatus').textContent = 'Calling host in room ' + room + '...';
-        let c = caller.call('shh-audio-host-' + room, stream);
-        callAudio = c;
-        c.on('stream', playRemote);
-        c.on('error', () => { $('callStatus').textContent = 'Host not found. Try again.'; });
-      });
-      peerAudio = caller;
-    } else {
-      $('callStatus').textContent = 'Error: ' + err.type + '. Try again.';
-    }
-  });
-}
-function playRemote(s){
-  let a = new Audio();
-  a.srcObject = s;
-  a.play();
-  $('callStatus').textContent = 'On audio call in room ' + audioRoomCode;
-}
-function endAudio(){
-  if(callAudio) callAudio.close();
-  if(peerAudio) peerAudio.destroy();
-  if(stream) stream.getTracks().forEach(t => t.stop());
-  $('callStatus').textContent = 'Call ended';
-}
-let libDB, libFilter = 'all';
-let libReq = indexedDB.open('shh-library-db', 1);
-libReq.onupgradeneeded = e => { e.target.result.createObjectStore('files', {keyPath:'id', autoIncrement:true}); };
-libReq.onsuccess = e => { libDB = e.target.result; renderLibrary('all'); };
-function saveToLibrary(name, type, blob, sender){
-  if(!libDB) return;
-  let tx = libDB.transaction('files','readwrite');
-  tx.objectStore('files').add({name:name, type:type, blob:blob, sender:sender || 'You', time:new Date().toLocaleString()});
-  tx.oncomplete = () => renderLibrary(libFilter);
-}
-function renderLibrary(filter){
-  libFilter = filter;
-  if(!libDB) return;
-  let req = libDB.transaction('files','readonly').objectStore('files').getAll();
-  req.onsuccess = () => {
-    let files = req.result.filter(f => filter === 'all' || (filter === 'image' ? f.type.startsWith('image/') : !f.type.startsWith('image/')));
-    $('libCount').textContent = files.length + ' files saved';
-    if(!files.length){ $('libGrid').innerHTML = '<p class="hint">No files yet. Send a picture or PDF in Public or Private chat.</p>'; return; }
-    $('libGrid').innerHTML = files.map(f => {
-      let url = URL.createObjectURL(f.blob);
-      let preview = f.type.startsWith('image/') ? '<img src="' + url + '" style="width:100%;height:110px;object-fit:cover;border-radius:12px">' : '<div style="height:110px;background:#f1f1f6;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px">📄</div>';
-      return '<div class="lib-card">' + preview +
-        '<div style="font-size:12px;font-weight:800;margin-top:8px;word-break:break-word">' + esc(f.name) + '</div>' +
-        '<div style="font-size:11px;color:#888">' + esc(f.sender) + ' • ' + f.time + '</div>' +
-        '<a href="' + url + '" download="' + esc(f.name) + '" style="display:block;text-align:center;background:#7c5cff;color:#fff;padding:8px;border-radius:10px;margin-top:8px;font-size:12px;font-weight:800;text-decoration:none">Download</a></div>';
-    }).join('');
-  };
-}
-function clearLibrary(){
-  if(!confirm('Delete all saved files from Library?')) return;
-  libDB.transaction('files','readwrite').objectStore('files').clear().onsuccess = () => renderLibrary('all');
-}
-document.addEventListener('keydown', e => {
-  if(e.key === 'Enter' && document.activeElement.id === 'pubText') sendText('public');
-  if(e.key === 'Enter' && document.activeElement.id === 'privText') sendText('private');
-});
-</script></body></html>
+<script src="app.js"></script>
+</body></html>
